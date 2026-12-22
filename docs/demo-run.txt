@@ -1,0 +1,63 @@
+plugin: modshift | tools: modshift_start, modshift_stop, modshift_report
+
+> modshift_start {"channel":"#support","note":"morning queue"}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"id\":\"20261222023957-3\",\"channel\":\"#support\",\"startedAt\":\"2026-12-22T02:39:57.768Z\",\"ledgerPath\":\"/tmp/modshift-demo/shifts.jsonl\"}"
+    }
+  ],
+  "details": {
+    "id": "20261222023957-3",
+    "channel": "#support",
+    "startedAt": "2026-12-22T02:39:57.768Z",
+    "ledgerPath": "/tmp/modshift-demo/shifts.jsonl"
+  }
+}
+
+> modshift_start {"channel":"#general"}
+refused: A shift in #support is already open since 2026-12-22T02:39:57.768Z. Stop it before starting another.
+
+> modshift_stop {"note":"two escalations, one ban"}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"id\":\"20261222023957-3\",\"channel\":\"#support\",\"startedAt\":\"2026-12-22T02:39:57.768Z\",\"endedAt\":\"2026-12-22T02:39:57.771Z\",\"hours\":0}"
+    }
+  ],
+  "details": {
+    "id": "20261222023957-3",
+    "channel": "#support",
+    "startedAt": "2026-12-22T02:39:57.768Z",
+    "endedAt": "2026-12-22T02:39:57.771Z",
+    "hours": 0
+  }
+}
+
+> modshift_report {}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"shifts\":3,\"openShifts\":0,\"totalHours\":6.25,\"byChannel\":{\"#support\":3.5,\"#general\":2.75},\"summary\":\"6.25h across 3 shift(s) (#support: 3.5h, #general: 2.75h)\"}"
+    }
+  ],
+  "details": {
+    "shifts": 3,
+    "openShifts": 0,
+    "totalHours": 6.25,
+    "byChannel": {
+      "#support": 3.5,
+      "#general": 2.75
+    },
+    "summary": "6.25h across 3 shift(s) (#support: 3.5h, #general: 2.75h)"
+  }
+}
+
+ledger on disk:
+{"id":"20261220180000-1","channel":"#support","note":"evening queue","startedAt":"2026-12-20T18:00:00.000Z","endedAt":"2026-12-20T21:30:00.000Z"}
+{"id":"20261221140000-2","channel":"#general","note":"weekend coverage","startedAt":"2026-12-21T14:00:00.000Z","endedAt":"2026-12-21T16:45:00.000Z"}
+{"id":"20261222023957-3","channel":"#support","note":"morning queue","startedAt":"2026-12-22T02:39:57.768Z","endedAt":null}
+{"id":"20261222023957-3","channel":"#support","note":"morning queue; two escalations, one ban","startedAt":"2026-12-22T02:39:57.768Z","endedAt":"2026-12-22T02:39:57.771Z"}
