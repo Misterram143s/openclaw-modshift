@@ -1,0 +1,25 @@
+{
+  "id": "modshift",
+  "name": "Modshift",
+  "description": "Log community moderation shifts and report the hours worked.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "ledgerPath": {
+        "type": "string",
+        "description": "Where the shift ledger lives. Defaults to ~/.modshift/shifts.jsonl"
+      }
+    }
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "modshift_start",
+      "modshift_stop",
+      "modshift_report"
+    ]
+  }
+}
